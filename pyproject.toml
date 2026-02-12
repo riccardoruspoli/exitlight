@@ -1,0 +1,81 @@
+[build-system]
+requires = ["uv_build>=0.10.2,<0.11.0"]
+build-backend = "uv_build"
+
+[project]
+name = "exitlight"
+version = "0.1.0"
+description = "A privacy-oriented CLI tool to discover legitimate contact methods for data access, deletion, or modification requests."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Riccardo Ruspoli", email = "riccardoruspoli@gmail.com" }
+]
+requires-python = ">=3.10,<3.15"
+keywords = [
+  "privacy",
+  "gdpr",
+  "data-protection",
+  "dsar",
+  "compliance",
+  "right-to-erasure",
+  "email-discovery",
+  "email-extraction",
+  "web-crawling",
+  "web-scraping",
+  "automated-browsing",
+  "playwright",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Intended Audience :: Legal Industry",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+  "Topic :: Security",
+  "Topic :: Utilities",
+]
+
+dependencies = [
+  "playwright~=1.58.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/riccardoruspoli/exitlight"
+Repository = "https://github.com/riccardoruspoli/exitlight"
+Issues = "https://github.com/riccardoruspoli/exitlight/issues"
+Documentation = "https://github.com/riccardoruspoli/exitlight/blob/master/README.md"
+
+[project.optional-dependencies]
+dev = [
+  "ruff~=0.15.0",
+  "pytest~=9.0.2",
+  "tox~=4.34.1",
+  "twine~=6.2.0",
+]
+
+[project.scripts]
+exitlight = "exitlight.__main__:main"
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "N"]
+ignore = ["E501"]
+
+[tool.pytest]
+testpaths = ["tests"]
