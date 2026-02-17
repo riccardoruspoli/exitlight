@@ -14,7 +14,11 @@ _Contact websites about your personal data, the fair and legitimate way._
 
 ## ✨ What is exitlight?
 
-`exitlight` is a CLI tool that helps you find the right contact information to contact a website about your personal data (_DSAR_ - Data Subject Access Requests).
+Every website handles privacy requests differently. Finding the correct contact method often takes longer than the request itself.
+
+`exitlight` is a CLI tool that helps you find the right contact information to reach a website about your personal data (_DSAR_ - Data Subject Access Request).
+
+A common use case is exercising your data protection rights, such as requesting account deletion. Once you identify the appropriate contact email, you can manually send your data-related requests.
 
 Given a website URL, it:
 
@@ -92,6 +96,58 @@ Notes:
 - `exitlight` respects `robots.txt` by default; use `--ignore-robots` for manual testing only.
 - If you need a different request identity, override the User-Agent via `--user-agent`.
 - Batch mode is intended for small, user-curated lists of websites.
+
+## 🧾 Output
+
+### Example JSON output
+
+```json
+{
+  "input_url": "example.com",
+  "source_url": "https://example.com",
+  "final_url": "https://www.example.com/",
+  "candidates": [
+    {
+      "url": "https://example.com/privacy",
+      "source": "Privacy Policy",
+      "score": 42,
+      "emails": ["dpo@example.com", "privacy@example.com"]
+    },
+    {
+      "url": "https://example.com/legal/privacy-notice",
+      "source": "Privacy Notice",
+      "score": 27,
+      "emails": ["info@example.com"]
+    }
+  ],
+  "emails": [
+    {
+      "email": "dpo@example.com",
+      "candidate_urls": "https://example.com/privacy"
+    },
+    {
+      "email": "info@example.com",
+      "candidate_urls": "https://example.com/legal/privacy-notice"
+    },
+    {
+      "email": "privacy@example.com",
+      "candidate_urls": "https://example.com/privacy"
+    }
+  ],
+  "stats": {
+    "candidate_count": 2,
+    "email_count": 3
+  }
+}
+```
+
+### Plain text output
+
+```text
+dpo@example.com
+info@example.com
+privacy@example.com
+```
 
 ## ⚠️ Disclaimer
 
